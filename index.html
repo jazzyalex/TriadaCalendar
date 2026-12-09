@@ -54,6 +54,8 @@
       color: var(--fg); background: var(--bg); font: inherit;
     }
     .request-form .btn { margin-top: 8px; }
+    .request-form .btn:disabled { opacity: 0.7; cursor: wait; }
+    .request-status:not(:empty) { margin-top: 8px; }
     footer { margin-top: 20px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 4px 0 16px; }
     .tabs a { text-decoration:none; color: var(--muted); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background:#0f1320; }
@@ -105,13 +107,14 @@
         </div>
         <section class="feature request-card" id="feature-request" aria-labelledby="request-title">
           <h2 id="request-title">Request a feature</h2>
-          <form class="request-form" id="request-form" hidden>
+          <form class="request-form" id="request-form" action="https://triada-feature-requests.jazzyalex.workers.dev/feature-requests" method="post" hidden>
             <label for="feature-idea">What would you like to do in Triada?</label>
             <textarea id="feature-idea" rows="4" maxlength="500" aria-describedby="request-help" required></textarea>
-            <p class="muted" id="request-help">Include where you got stuck or what you do today. You can review the draft in your email app before sending.</p>
-            <button class="btn" type="submit">Open Email Draft</button>
+            <p class="muted" id="request-help">Include where you got stuck or what you do today.</p>
+            <button class="btn" type="submit">Send Feature Request</button>
+            <p class="request-status" id="request-status" role="status"></p>
           </form>
-          <p class="muted">You can also <a id="request-email" href="mailto:jazzyalex@gmail.com?subject=Triada%20Feature%20Request">email your feature request directly</a>.</p>
+          <noscript><p class="muted">To request a feature, enable JavaScript or email <a href="mailto:jazzyalex@gmail.com?subject=Triada%20Feature%20Request">jazzyalex@gmail.com</a>.</p></noscript>
         </section>
         <div class="feature">
           <h2>Contact support</h2>
@@ -172,11 +175,17 @@
 
     const requestForm = document.getElementById('request-form');
     const featureIdea = document.getElementById('feature-idea');
-    const requestEmail = document.getElementById('request-email');
+    const sendButton = requestForm.querySelector('button[type="submit"]');
+    const requestStatus = document.getElementById('request-status');
 
-    featureIdea.addEventListener('input', () => featureIdea.setCustomValidity(''));
-    requestForm.addEventListener('submit', event => {
+    featureIdea.addEventListener('input', () => {
+      featureIdea.setCustomValidity('');
+      requestStatus.textContent = '';
+    });
+    requestForm.addEventListener('submit', async event => {
       event.preventDefault();
+      if (sendButton.disabled) return;
+
       const idea = featureIdea.value.trim();
       if (!idea) {
         featureIdea.setCustomValidity('Enter your feature idea.');
@@ -184,8 +193,35 @@
         return;
       }
 
-      const body = encodeURIComponent(idea.replace(/\r?\n/g, '\r\n'));
-      location.href = requestEmail.getAttribute('href') + '&body=' + body;
+      sendButton.disabled = true;
+      featureIdea.readOnly = true;
+      requestStatus.textContent = 'Sending…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const response = await fetch(requestForm.action, {
+          method: 'POST',
+          body: idea,
+          credentials: 'omit',
+          signal: controller.signal,
+        });
+
+        if (response.status === 204) {
+          requestForm.reset();
+          requestStatus.textContent = 'Thanks. Your feature request was sent.';
+        } else if (response.status === 429) {
+          requestStatus.textContent = 'Too many requests. Wait a minute and try again.';
+        } else {
+          requestStatus.textContent = 'Your request could not be sent. Please try again.';
+        }
+      } catch {
+        requestStatus.textContent = 'We could not confirm delivery. Your text is still here.';
+      } finally {
+        clearTimeout(timeout);
+        featureIdea.readOnly = false;
+        sendButton.disabled = false;
+      }
     });
     requestForm.hidden = false;
   </script>

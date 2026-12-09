@@ -1,0 +1,31 @@
+{
+  "name": "triada-feature-requests",
+  "main": "feature-requests.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": true,
+  "vars": {
+    "SUPPORT_SITE_ORIGIN": "https://jazzyalex.github.io",
+    "SUPPORT_EMAIL": "jazzyalex@gmail.com",
+    "FROM_EMAIL": "triada-feedback@livingwallapp.com"
+  },
+  "send_email": [
+    {
+      "name": "SUPPORT_MAIL",
+      "destination_address": "jazzyalex@gmail.com"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "VISITOR_REQUESTS",
+      "namespace_id": "1749793248",
+      "simple": { "limit": 3, "period": 60 }
+    },
+    {
+      "name": "INBOX_REQUESTS",
+      "namespace_id": "1749793249",
+      "simple": { "limit": 15, "period": 60 }
+    }
+  ]
+}

@@ -39,11 +39,21 @@
     .feature p { margin: 0; }
     .feature p + p { margin-top: 8px; }
     a { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    :is(a, button, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .muted { color: var(--muted); }
     .actions { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-    a.btn { text-decoration: none; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; color: var(--fg); background: #0f1424; }
-    a.btn.primary { background: linear-gradient(135deg, #3d8bff, #6cc8ff); color: #061018; border-color: transparent; font-weight: 600; }
+    .btn { display: inline-block; font: inherit; text-decoration: none; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; color: var(--fg); background: #0f1424; }
+    .btn.primary { background: linear-gradient(135deg, #3d8bff, #6cc8ff); color: #061018; border-color: transparent; font-weight: 600; }
+    button.btn { cursor: pointer; }
+    .request-card { scroll-margin-top: 20px; }
+    .request-form { margin: 12px 0; }
+    .request-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .request-form textarea {
+      display: block; width: 100%; min-height: 7em; margin-bottom: 10px; resize: vertical;
+      border: 1px solid #49566b; border-radius: 10px; padding: 10px 12px;
+      color: var(--fg); background: var(--bg); font: inherit;
+    }
+    .request-form .btn { margin-top: 8px; }
     footer { margin-top: 20px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 4px 0 16px; }
     .tabs a { text-decoration:none; color: var(--muted); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background:#0f1320; }
@@ -72,6 +82,7 @@
       <div class="actions">
         <a class="btn primary" href="https://apps.apple.com/us/app/triada-wall-print-calendar/id6749793248?mt=12">Download on the Mac App Store</a>
         <a class="btn" href="mailto:jazzyalex@gmail.com?subject=Triada%20Support">Email Support</a>
+        <a class="btn" href="#feature-request">Request a Feature</a>
       </div>
 
       <div class="grid">
@@ -92,6 +103,16 @@
           <h2>Restore Triada Pro</h2>
           <p class="muted">Sign in to the Mac App Store with the Apple Account used for the purchase. In Triada, open <strong>Settings → Pro</strong> and click <strong>Restore Purchases</strong>.</p>
         </div>
+        <section class="feature request-card" id="feature-request" aria-labelledby="request-title">
+          <h2 id="request-title">Request a feature</h2>
+          <form class="request-form" id="request-form" hidden>
+            <label for="feature-idea">What would you like to do in Triada?</label>
+            <textarea id="feature-idea" rows="4" maxlength="500" aria-describedby="request-help" required></textarea>
+            <p class="muted" id="request-help">Include where you got stuck or what you do today. You can review the draft in your email app before sending.</p>
+            <button class="btn" type="submit">Open Email Draft</button>
+          </form>
+          <p class="muted">You can also <a id="request-email" href="mailto:jazzyalex@gmail.com?subject=Triada%20Feature%20Request">email your feature request directly</a>.</p>
+        </section>
         <div class="feature">
           <h2>Contact support</h2>
           <p class="muted">Email <a href="mailto:jazzyalex@gmail.com?subject=Triada%20Support">jazzyalex@gmail.com</a> with your Triada version, macOS version, and the steps that led to the issue.</p>
@@ -148,6 +169,25 @@
 
     addEventListener('hashchange', showCurrentPage);
     showCurrentPage();
+
+    const requestForm = document.getElementById('request-form');
+    const featureIdea = document.getElementById('feature-idea');
+    const requestEmail = document.getElementById('request-email');
+
+    featureIdea.addEventListener('input', () => featureIdea.setCustomValidity(''));
+    requestForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const idea = featureIdea.value.trim();
+      if (!idea) {
+        featureIdea.setCustomValidity('Enter your feature idea.');
+        featureIdea.reportValidity();
+        return;
+      }
+
+      const body = encodeURIComponent(idea.replace(/\r?\n/g, '\r\n'));
+      location.href = requestEmail.getAttribute('href') + '&body=' + body;
+    });
+    requestForm.hidden = false;
   </script>
 </body>
 </html>

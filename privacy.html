@@ -19,29 +19,37 @@
 <main>
   <nav aria-label="Triada"><a href="./#support">Triada Support</a></nav>
   <h1>Triada Privacy Policy</h1>
-  <p class="muted">Last updated December 9, 2026</p>
+  <p class="muted">Last updated December 14, 2026</p>
 
   <div class="card">
-    <p>Triada Wall Print Calendar requires no Triada account. Highlights and display preferences stay on your Mac. Apple Calendar access is optional. You can turn off anonymous usage sharing in Settings.</p>
+    <p>Triada Wall Print Calendar runs on Mac, iPhone and iPad. It requires no Triada account. Your highlights and color names stay on your devices and, when Highlights sync is on, in your private iCloud database. The developer cannot read them. Triada also keeps the start date of your Highlights trial in iCloud key-value storage. Apple Calendar access is optional. Only the Mac app sends anonymous usage reports, which you can turn off in Settings. The iPhone and iPad app sends no usage reports.</p>
   </div>
 
   <h2>Apple Calendar and local storage</h2>
-  <p>If you turn on <strong>Show event dots</strong> and grant the full calendar access macOS requires for reading events, Triada uses macOS Calendar data to mark which visible days have events. It uses event dates and temporarily keeps event identifiers in memory so you can open a dotted day in Calendar. Triada does not display event titles, change your events, or send calendar data in its usage reports.</p>
-  <p>Turn dots off in <strong>Triada → Settings → Calendar</strong>, or revoke access in <strong>System Settings → Privacy &amp; Security → Calendars</strong>. Triada stores highlights, their colour names, and display preferences locally. The calendar and Highlights can be used offline.</p>
+  <p>If you turn on <strong>Show event dots</strong> and grant calendar access, Triada uses event dates, times and all-day status to mark days with events. It temporarily keeps event identifiers in memory. On Mac, these identifiers can open the matching event in Apple Calendar. Triada does not display event titles, save event details to disk, change your events, sync calendar data, or send it to the developer. Calendar access is optional. macOS, iOS and iPadOS give this access only as full calendar access.</p>
+  <p>Turn event dots off in Triada Settings, or revoke access in <strong>Privacy &amp; Security → Calendars</strong> in the system settings.</p>
+  <p>If you choose Google Calendar, opening a date passes the selected date to Google Calendar through a web link. This option is off by default.</p>
+  <p>Triada stores highlights, their color names, and display preferences on your device. The calendar and Highlights work offline. If iCloud sync is on, a copy of your highlights and color names is also kept in your iCloud account, as described below.</p>
+
+  <h2>iCloud sync</h2>
+  <p>Triada syncs painted highlights and color names through your private iCloud database (CloudKit) when Highlights sync is on. Apple stores this data under its own terms and privacy policy. The developer cannot access this database, and the data is never sent to the developer’s server. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
+  <p>Sync is on by default. On a Mac with highlights from an earlier version, Triada asks before turning it on. You can turn off <strong>Sync highlights with iCloud</strong> in Triada Settings (on Mac: <strong>Settings → Calendar</strong>). Turning it off stops future syncing on that device. It does not delete highlights already stored in iCloud. Sync needs an iCloud account; without one, Triada works on each device alone.</p>
+  <p>Separately, Triada stores the start date of your Highlights trial in iCloud key-value storage when it is available. This keeps the trial consistent across your devices and reinstalls. The Highlights sync switch does not control it.</p>
+  <p>Triada does not sync Apple Calendar events, usage reports or purchase information through iCloud. Apple manages purchases through the App Store.</p>
 
   <h2>Anonymous usage counts</h2>
-  <p>Usage sharing is on by default. Triada sends a daily summary for the previous day to <strong>livingwallapp.com</strong>, the developer’s Cloudflare-hosted site. We use the counts to understand how people use the calendar and Highlights. The summary can include:</p>
+  <p>Only the Mac app sends usage reports. The iPhone and iPad app sends none. On Mac, usage sharing is on by default. Triada sends a daily summary for the previous day to <strong>livingwallapp.com</strong>, the developer’s Cloudflare-hosted site. We use the counts to understand how people use the calendar and Highlights. The summary can include:</p>
   <ul>
     <li>App version, macOS major version, the approximate age of the installation, and how many of the last seven days you used the calendar.</li>
     <li>Approximate paint-stroke and painted-day counts, whether the calendar is pinned, the number of times the buy button was tapped, and how often and why the upgrade screen appeared.</li>
     <li>Highlights trial stage and whether Triada Pro is unlocked.</li>
   </ul>
-  <p>Triada also sends one-time signals for first launch, finishing or skipping the tour, first brush tap, first paint stroke, trial end, and purchase. The trial-end signal can include Pro status and the purchase signal can include trial stage. Both can include the approximate range of days painted.</p>
+  <p>Triada also sends one-time signals for first launch, finishing or skipping the tour, first brush tap, first paint stroke, trial end, purchase, and a clock set back during the trial. The trial-end signal can include Pro status and the purchase signal can include trial stage. Both can include the approximate range of days painted.</p>
   <p>Reports contain no name, email address, persistent identifier, calendar data, dates you highlighted, colours, or text you entered. We combine the counts into totals and keep those totals for 25 months. We do not retain individual reports, IP addresses, or country information in the analytics data. Cloudflare receives the IP address as part of the request, and we use it to limit request rates. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
-  <p>To stop sharing, turn off <strong>Share anonymous usage</strong> in <strong>Triada → Settings → General</strong>. This clears unsent counts and stops future reporting. Select <strong>Show what’s sent</strong> in the same section to preview the daily summary.</p>
+  <p>To stop sharing, turn off <strong>Share anonymous usage</strong> in <strong>Triada → Settings → General</strong>. This clears unsent counts and stops future reporting. Select <strong>Show what’s sent</strong> in the same section to preview the daily summary. It does not show the one-time signals.</p>
 
-  <h2>Mac App Store purchases</h2>
-  <p>Apple processes Triada Pro purchases and restores through the Mac App Store. Triada checks the purchase status to unlock Highlights. We do not receive your payment details. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
+  <h2>App Store purchases</h2>
+  <p>Apple processes Triada Pro purchases and restores through the App Store on Mac, iPhone and iPad. One purchase works on all three with the same Apple Account. Triada checks the purchase status to unlock Highlights. We do not receive your payment details. On Mac, the usage reports include whether Triada Pro is active and whether a purchase happened, as described above. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
 
   <h2>Support and privacy questions</h2>
   <p>When you submit a feature request through the support page, Cloudflare processes the request and delivers the text you entered to our support inbox. We use it to review your suggestion. The form asks for no email address. Cloudflare uses your IP address to limit automated submissions.</p>
